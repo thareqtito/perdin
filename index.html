@@ -356,6 +356,12 @@ main{margin-left:var(--sw);transition:margin .2s}
   main{margin-left:0}
   .subtabs{width:100%}.subtabs button{flex:1;justify-content:center}
 }
+.prow.dkrow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:6px 8px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.dkrow .no{grid-row:1/3;align-self:start;margin-top:6px}
+.dkrow select{grid-column:2;grid-row:1}
+.dkrow .rm{grid-column:3;grid-row:1}
+.dkrow input{grid-column:2;grid-row:2;min-width:0}
+@container (min-width:640px){.prow.dkrow{grid-template-columns:30px minmax(0,1.2fr) minmax(0,1fr) 34px;border-bottom:0;padding-bottom:0}.dkrow .no{grid-row:1;margin:0}.dkrow input{grid-column:3;grid-row:1}.dkrow .rm{grid-column:4}}
 /* ---------- toast & modal ---------- */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#16181d;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 #toast.show{opacity:1;transform:translateX(-50%)}
@@ -385,17 +391,19 @@ main{margin-left:var(--sw);transition:margin .2s}
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5M3 21l12-12M14 2v2M20 8h2M18 3l1-1M11 6h-1M17 12v1"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h3M10 6h10M4 12h3M10 12h10M4 18h3M10 18h10"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l6-4v18M19 21V11l-8-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01M15 13h.01M15 16h.01M15 19h.01"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
 </svg>
 
 <header><div class="bar">
   <div class="brand"><img id="hdrLogo" alt="Logo KPU"><span class="acc"></span>
-    <div><h1>Generator SPPD <span class="badge" id="appVer" style="vertical-align:middle;font-size:10.5px">versi 27-11-2026d</span></h1><small>KPU Kabupaten Pacitan · SPT · SPD · LPD · Rincian · Kwitansi (Word A4)</small></div></div>
+    <div><h1>Generator SPPD <span class="badge" id="appVer" style="vertical-align:middle;font-size:10.5px">versi 02-12-2026</span></h1><small>KPU Kabupaten Pacitan · Luar Kota · Dalam Kota · Rincian · Kwitansi (Word A4)</small></div></div>
 </div></header>
 
 <nav class="sidenav" id="sidenav" aria-label="Menu utama">
   <button type="button" class="sn-toggle" id="snToggle" title="Ciutkan / lebarkan menu" aria-label="Ciutkan menu"><svg class="i"><use href="#i-menu"/></svg></button>
-  <button type="button" class="sn on" data-v="form"><svg class="i"><use href="#i-file"/></svg><span>Form SPPD</span></button>
+  <button type="button" class="sn on" data-v="form"><svg class="i"><use href="#i-file"/></svg><span>SPPD Luar Kota</span></button>
+  <button type="button" class="sn" data-v="dk"><svg class="i"><use href="#i-city"/></svg><span>SPPD Dalam Kota</span></button>
   <button type="button" class="sn" data-v="rk"><svg class="i"><use href="#i-calc"/></svg><span>Rincian SPPD</span></button>
   <button type="button" class="sn" data-v="kw"><svg class="i"><use href="#i-receipt"/></svg><span>Kwitansi</span></button>
   <button type="button" class="sn" data-v="set" data-grp="set"><svg class="i"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
@@ -535,6 +543,80 @@ main{margin-left:var(--sw);transition:margin .2s}
 </section>
 
 <!-- ================= PEGAWAI ================= -->
+<!-- ================= SPPD DALAM KOTA ================= -->
+<section class="view" id="v-dk">
+<div class="layout">
+<div class="fcols">
+<div class="fcol">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg class="i"><use href="#i-hash"/></svg></div><div><h2>Nomor &amp; Dasar</h2><p>Surat tugas perjalanan dinas dalam kota (≤ 8 jam)</p></div></div>
+    <div class="cb"><div class="grid">
+      <div class="f"><label for="dkNomor">Nomor SPT</label><input id="dkNomor" data-dk="nomor" placeholder="mis. 4"><div class="hint">Menjadi <b id="dkNomorFull">-</b></div></div>
+      <div class="f datebox"><label for="dkTglS">Tanggal Disahkan</label><input type="date" id="dkTglS" data-dk="tglDisahkan"><span class="pill" id="dkH-tglDisahkan"></span></div>
+      <div class="f full"><label for="dkDasar">Dasar <span class="opt">satu baris per butir; {TAHUN} diganti otomatis</span></label><textarea id="dkDasar" data-dk="dasar" rows="8"></textarea>
+        <div class="hint"><button type="button" class="btn sm" id="dkDasarDef">Kembalikan dasar bawaan</button></div></div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg class="i"><use href="#i-pen"/></svg></div><div><h2>Penandatangan</h2><p>SPT Komisioner oleh SPT-1, SPT Sekretariat oleh SPT-2</p></div></div>
+    <div class="cb"><div class="grid">
+      <div class="f"><label for="dkTtd1">TTD Pejabat SPT-1 <span class="opt">Komisioner</span></label><select id="dkTtd1" data-dk="ttdSPT1"></select></div>
+      <div class="f"><label for="dkTtd2">TTD Pejabat SPT-2 <span class="opt">Sekretariat</span></label><select id="dkTtd2" data-dk="ttdSPT2"></select></div>
+      <div class="f"><label>Status TTD SPT-1 <span class="opt">opsional</span></label><input data-dk="statusSPT1" placeholder="mis. Plh. / a.n."></div>
+      <div class="f"><label>Status TTD SPT-2 <span class="opt">opsional</span></label><input data-dk="statusSPT2" placeholder="mis. Plh. / a.n."></div>
+    </div></div>
+  </div>
+</div>
+<div class="fcol">
+  <div class="card">
+    <div class="ch"><div class="ic"><svg class="i"><use href="#i-map"/></svg></div><div><h2>Pelaksanaan</h2><p>Tugas, hari/tanggal, dan sarana</p></div></div>
+    <div class="cb"><div class="grid">
+      <div class="f full"><label>Tugas <span class="opt">Untuk Melaksanakan</span></label><textarea data-dk="uraian" rows="4" placeholder="Perjalanan Dinas dalam rangka …"></textarea></div>
+      <div class="f datebox"><label for="dkTgl1">Tanggal pelaksanaan</label><input type="date" id="dkTgl1" data-dk="tanggal"><span class="pill" id="dkH-tanggal"></span></div>
+      <div class="f datebox"><label for="dkTgl2">Sampai tanggal <span class="opt">opsional</span></label><input type="date" id="dkTgl2" data-dk="tanggal2"><span class="pill" id="dkH-tanggal2"></span></div>
+      <div class="f full"><label>Kendaraan</label><input data-dk="kendaraan" list="dlKend"></div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div><h2>Pelaksana &amp; Tujuan</h2><p>Komisioner dan Sekretariat dicetak terpisah</p></div></div>
+    <div class="cb pc">
+      <div class="sub">Komisioner <span class="cnt" id="dkCKom">0</span></div>
+      <div class="rows" id="dkRowsKom"></div>
+      <button type="button" class="btn sm add" data-dkadd="komisioner">+ Tambah Komisioner</button>
+      <div class="sub">Sekretariat <span class="cnt" id="dkCSek">0</span></div>
+      <div class="rows" id="dkRowsSek"></div>
+      <button type="button" class="btn sm add" data-dkadd="sekretariat">+ Tambah Sekretariat</button>
+      <datalist id="dlKec"></datalist>
+    </div>
+  </div>
+</div>
+</div>
+<aside class="side">
+  <div class="card" id="c-cetak-dk">
+    <div class="ch"><div class="ic"><svg class="i"><use href="#i-print"/></svg></div><div><h2>Cetak Dalam Kota</h2><p>Word (.docx) A4</p></div></div>
+    <div class="cb">
+      <div id="dkWarn"></div>
+      <div class="sub">Komisioner</div>
+      <div class="acts">
+        <button class="act" data-dkdoc="spt" data-j="kom"><span class="ic"><svg class="i"><use href="#i-file"/></svg></span><span class="t"><b>SPT Dalam Kota</b><small>Komisioner</small></span><svg class="i dl"><use href="#i-dl"/></svg></button>
+        <button class="act" data-dkdoc="hadir" data-j="kom"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><span class="t"><b>Bukti Kehadiran</b><small>Komisioner</small></span><svg class="i dl"><use href="#i-dl"/></svg></button>
+        <button class="btn sm" data-dkdoc="paket" data-j="kom">SPT + Bukti Kehadiran (1 file)</button>
+      </div>
+      <div class="sub" style="margin-top:16px">Sekretariat</div>
+      <div class="acts">
+        <button class="act" data-dkdoc="spt" data-j="sek"><span class="ic"><svg class="i"><use href="#i-file"/></svg></span><span class="t"><b>SPT Dalam Kota</b><small>Sekretariat</small></span><svg class="i dl"><use href="#i-dl"/></svg></button>
+        <button class="act" data-dkdoc="hadir" data-j="sek"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><span class="t"><b>Bukti Kehadiran</b><small>Sekretariat</small></span><svg class="i dl"><use href="#i-dl"/></svg></button>
+        <button class="btn sm" data-dkdoc="paket" data-j="sek">SPT + Bukti Kehadiran (1 file)</button>
+      </div>
+      <div class="f" style="margin-top:16px"><label>Baris pengesah per orang <span class="opt">bukti kehadiran</span></label><div class="addon"><input type="number" min="1" max="6" data-dk="barisPengesah"><span class="tag">baris</span></div></div>
+      <div class="sub" style="margin-top:16px">Draf</div>
+      <div class="row"><button class="btn sm" id="dkContoh">Isi contoh</button><button class="btn sm x" id="dkReset">Kosongkan</button></div>
+    </div>
+  </div>
+</aside>
+</div>
+</section>
+
 <!-- ================= RINCIAN SPPD ================= -->
 <section class="view" id="v-rk">
 <div class="layout">
@@ -30909,6 +30991,7 @@ MAX: 9026 };
       font: 'Tahoma', ukuran: 12, ukuranKontak: 11, bold: false,
     },
     jarakBawahCm: 2,
+    dkSuffix: '/RT.2.01-ST/3501/{TAHUN}',
     rk: {
       bendahara: 'Toni Cahyo Nugroho', ppk: 'Haning Wahyu Puspitasari',
       satker: '657825 - KPU KABUPATEN PACITAN', satkerNama: 'KPU KABUPATEN PACITAN', penanggungjawab: 'KPU Kabupaten Pacitan',
@@ -30936,7 +31019,16 @@ MAX: 9026 };
     ttdSPD: 'Haning Wahyu Puspitasari', ppkLengkap: 'Haning Wahyu Puspitasari, SE., MM',
     statusSPD: '',
   };
-  const API = { PEGAWAI, PEGAWAI_VER, SETTINGS, CONTOH };
+  const CONTOH_DK = {
+    nomor: '4', tglDisahkan: '2026-03-30',
+    dasar: ['Keputusan Presiden Nomor 42 Tahun 2002, terakhir diubah dengan Perpres Nomor 53 Tahun 2010;', 'Keputusan Komisi Pemilihan Umum Republik Indonesia Nomor 753/HK.03.1/02/2021;', 'Peraturan Komisi Pemilihan Umum Nomor 1 Tahun 2025;', 'DIPA KPU Kabupaten Pacitan Tahun Anggaran {TAHUN} Nomor SP DIPA - 076.01.2.657825/{TAHUN};', 'Berita Acara Pleno KPU Kabupaten Pacitan Nomor 9/PK.01-BA/3501/2026;', 'Surat Tugas Ketua KPU Kabupaten Pacitan Nomor 32/PP.07.1-ST/3501/2026;', 'Nota Dinas Sub Bagian Perencanaan, Data dan Informasi KPU Kabupaten Pacitan Nomor 9/TU.01.1-ND/Sek-Kab/3501/3/2026'].join('\n'),
+    komisioner: [{ nama: 'Aswika Budhi Arfandy', tujuan: 'Kecamatan Donorojo' }, { nama: 'Agus Susanto', tujuan: 'Kecamatan Ngadirojo' }, { nama: "Anang Ma'ruf", tujuan: 'Kecamatan Sudimoro' }],
+    sekretariat: [{ nama: 'Toni Cahyo Nugroho', tujuan: 'Kecamatan Pringkuku' }, { nama: 'Brilian Tri Wuriandhika', tujuan: 'Kecamatan Pringkuku' }],
+    tanggal: '2026-03-31', tanggal2: '',
+    uraian: 'Perjalanan Dinas dalam rangka Pencocokan dan Penelitian Terbatas (Coktas) Persiapan Pemutakhiran Data Pemilih Berkelanjutan Triwulan I Tahun 2026 ke Desa/Kelurahan di Wilayah Kecamatan se-Kabupaten Pacitan',
+    kendaraan: 'Kendaraan Pribadi', ttdSPT1: 'Aswika Budhi Arfandy', ttdSPT2: 'Suharto (Totok)', statusSPT1: '', statusSPT2: '', barisPengesah: 3,
+  };
+  const API = { PEGAWAI, PEGAWAI_VER, SETTINGS, CONTOH, CONTOH_DK };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.SPPDDefaults = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -31071,18 +31163,14 @@ MAX: 9026 };
     return [T(rows, [lw, c2, c3], { borders: bd }), P('', { size: 12 })];
   }
 
-  /* =============== SPT (Komisioner / Sekretariat) — format disesuaikan file rapi user =============== */
-  function sptSection(ctx, logo, jenis) {
-    const SZ = 20, HS = 18;
-    const daftar = jenis === 'kom' ? ctx.kom : ctx.sekSPT;
-    const pej = jenis === 'kom' ? ctx.spt1 : ctx.spt2;
-    const set = ctx.set;
-    const IND = -426, WW = 10655; // tabel melebar keluar margin (sesuai file rapi)
+  /* Kepala tabel SPT (logo | KPU | SURAT PERINTAH TUGAS | Model/Nomor) */
+  function sptHeader(nomor, set, logo) {
+    const HS = 18, IND = -426, WW = 10655;
     const hw = [700, 2430, 3950]; hw.push(WW - hw[0] - hw[1] - hw[2]);
     const b = SB(6);
     const hb = (o) => ({ top: o.t ? b : NB, bottom: o.b ? b : NB, left: o.l ? b : NB, right: o.r ? b : NB });
     const hm = { top: 30, bottom: 30, left: 40, right: 40 }, hm2 = { top: 30, bottom: 30, left: 120, right: 60 };
-    const header = T([
+    return T([
       R([
         C(new Paragraph({ children: [logoRun(logo, 40)], alignment: AlignmentType.CENTER }), { w: hw[0], vm: 'r', va: 'c', borders: hb({ t: 1, b: 1, l: 1 }) }),
         C(P('KOMISI PEMILIHAN UMUM', { size: HS }), { w: hw[1], borders: hb({ t: 1 }), va: 'c', m: hm }),
@@ -31093,7 +31181,7 @@ MAX: 9026 };
         C('', { w: hw[0], vm: 'c', borders: hb({ b: 1, l: 1 }) }),
         C(P('KABUPATEN PACITAN', { size: HS }), { w: hw[1], va: 'c', m: hm }),
         C(P('KOMISI PEMILIHAN UMUM', { size: HS, al: 'C' }), { w: hw[2], borders: hb({ l: 1, r: 1 }), va: 'c' }),
-        C(P('Nomor:  ' + ctx.nomor, { size: HS }), { w: hw[3], vm: 'r', va: 'c', borders: hb({ b: 1, r: 1 }), m: hm2 }),
+        C(P('Nomor:  ' + nomor, { size: HS }), { w: hw[3], vm: 'r', va: 'c', borders: hb({ b: 1, r: 1 }), m: hm2 }),
       ]),
       R([
         C('', { w: hw[0], vm: 'c', borders: hb({ b: 1, l: 1 }) }),
@@ -31102,6 +31190,16 @@ MAX: 9026 };
         C('', { w: hw[3], vm: 'c', borders: hb({ b: 1, r: 1 }) }),
       ]),
     ], hw, { indent: IND });
+  }
+
+  /* =============== SPT (Komisioner / Sekretariat) — format disesuaikan file rapi user =============== */
+  function sptSection(ctx, logo, jenis) {
+    const SZ = 20, HS = 18;
+    const daftar = jenis === 'kom' ? ctx.kom : ctx.sekSPT;
+    const pej = jenis === 'kom' ? ctx.spt1 : ctx.spt2;
+    const set = ctx.set;
+    const IND = -426, WW = 10655; // tabel melebar keluar margin (sesuai file rapi)
+    const header = sptHeader(ctx.nomor, set, logo);
 
     // grid isi: [label 993][no 421][sub 1902][: 250][nilai]
     const g = [993, 421, 1902, 250]; g.push(WW - g.reduce((a, c) => a + c, 0));
@@ -31403,6 +31501,124 @@ MAX: 9026 };
       sections,
     });
   }
+  /* ================= SPPD DALAM KOTA ================= */
+  function buildDK(dk, pegawai, set){
+    const find = (nama) => pegawai.find((x) => x.nama === nama) || { nama: nama || '', nip: '', pangkat: '', jabatan: '' };
+    const tahun = (dk.tglDisahkan || dk.tanggal || '').slice(0, 4) || String(new Date().getFullYear());
+    const tpl = (x) => String(x || '').replace(/\{TAHUN\}/g, tahun);
+    let nomor = String(dk.nomor || '').trim();
+    if (nomor && !nomor.includes('/')) nomor = nomor + tpl(set.dkSuffix || '/RT.2.01-ST/3501/{TAHUN}');
+    const rows = (arr) => (arr || []).filter((r) => r && r.nama).map((r) => ({ ...find(r.nama), tujuan: r.tujuan || '' }));
+    const dasar = String(dk.dasar || '').split('\n').map((x) => x.trim()).filter(Boolean).map(tpl);
+    const d1 = toDate(dk.tanggal), d2 = toDate(dk.tanggal2);
+    const multi = d1 && d2 && dk.tanggal2 !== dk.tanggal;
+    const tglPolos = (x) => fTgl(x).replace(/^0/, '');
+    const s1 = find(dk.ttdSPT1), s2 = find(dk.ttdSPT2);
+    return {
+      set, tahun, nomor, dasar, kom: rows(dk.komisioner), sek: rows(dk.sekretariat),
+      uraian: dk.uraian || '', kendaraan: dk.kendaraan || '',
+      hariTgl: d1 ? (multi ? fHariTgl(dk.tanggal) + ' s.d. ' + fHariTgl(dk.tanggal2) : fHariTgl(dk.tanggal)).replace(/, 0/g, ', ') : '',
+      hari: d1 ? (multi ? HARI[d1.getDay()] + ' s.d. ' + HARI[d2.getDay()] : HARI[d1.getDay()]).toUpperCase() : '',
+      tanggal: d1 ? (multi ? tglPolos(dk.tanggal) + ' s.d. ' + tglPolos(dk.tanggal2) : tglPolos(dk.tanggal)) : '',
+      tglDisahkan: dk.tglDisahkan ? tglPolos(dk.tglDisahkan) : '',
+      spt1: { nama: s1.nama, jabatan: s1.jabatan, status: dk.statusSPT1 || '' },
+      spt2: { nama: s2.nama, jabatan: s2.jabatan, status: dk.statusSPT2 || '' },
+      baris: Math.max(1, Math.min(6, Number(dk.barisPengesah) || 3)),
+    };
+  }
+
+  function sptDKSection(c, logo, jenis){
+    const SZ = 20, DS = 19, set = c.set;
+    const daftar = jenis === 'kom' ? c.kom : c.sek, pej = jenis === 'kom' ? c.spt1 : c.spt2;
+    const IND = -426, WW = 10655;
+    const out = [sptHeader(c.nomor, set, logo), P('', { size: 10, after: 100 })];
+    // dasar
+    const gd = [993, 421]; gd.push(WW - gd[0] - gd[1]);
+    out.push(T(c.dasar.map((d, i) => R([C(P(i === 0 ? 'Dasar' : '', { size: DS }), { w: gd[0] }), C(P((i + 1) + ')', { size: DS }), { w: gd[1] }), C(P(d, { size: DS, al: 'J' }), { w: gd[2] })])), gd, { indent: IND }));
+    out.push(P('MEMERINTAHKAN:', { size: SZ, bold: true, al: 'C', before: 240, after: 200 }));
+    // tabel pelaksana
+    const tw = [560, 2700, 2700, 2300]; tw.push(WW - tw.reduce((a, x) => a + x, 0));
+    const n = daftar.length;
+    const h = n <= 3 ? 1350 : n <= 5 ? 1000 : n <= 8 ? 680 : 460;
+    const bd = ALL(6), m = { top: 40, bottom: 40, left: 80, right: 80 };
+    const hd = (t) => C(P(t, { size: SZ, bold: true, al: 'C' }), { w: 0, borders: bd, m, va: 'c' });
+    const head = R([['No', tw[0]], ['Nama', tw[1]], ['JABATAN', tw[2]], ['Tujuan', tw[3]], ['Hari/Tanggal', tw[4]]].map(([t, w]) => C(P(t, { size: SZ, bold: true, al: 'C' }), { w, borders: bd, m, va: 'c' })), { h: 560 });
+    const body = daftar.map((o, i) => R([
+      C(P(String(i + 1), { size: SZ, al: 'C' }), { w: tw[0], borders: bd, m, va: 'c' }),
+      C(P(o.nama, { size: SZ }), { w: tw[1], borders: bd, m, va: 'c' }),
+      C(P(o.jabatan || '', { size: SZ, al: 'C' }), { w: tw[2], borders: bd, m, va: 'c' }),
+      C(P(o.tujuan || '', { size: SZ, al: 'C' }), { w: tw[3], borders: bd, m, va: 'c' }),
+      C(i === 0 ? P(c.hariTgl, { size: SZ, al: 'C' }) : P(''), { w: tw[4], borders: bd, m, va: 'c', vm: n > 1 ? (i === 0 ? 'r' : 'c') : undefined }),
+    ], { h }));
+    out.push(T([head, ...body], tw, { indent: IND }));
+    // isi
+    const g = [993, 300]; g.push(WW - g[0] - g[1]);
+    const row = (k, v, o = {}) => R([C(P(k, { size: SZ }), { w: g[0], borders: o.bd, m: o.m }), C(P(k ? ':' : '', { size: SZ }), { w: g[1], borders: o.bd, m: o.m }), C(Array.isArray(v) ? v : [v], { w: g[2], borders: o.bd, m: o.m })]);
+    const sp = (hh) => R([C(P('', { size: 4 }), { w: WW, span: 3 })], { h: hh, exact: true });
+    const bt = { top: SB(6), bottom: SB(6), left: NB, right: NB }, pm = { top: 60, bottom: 60, left: 60, right: 60 };
+    out.push(P('', { size: SZ, after: 160 }));
+    out.push(T([
+      R([C(P('Untuk Melaksanakan', { size: SZ }), { w: WW, span: 3 })]), sp(80),
+      row('Tugas', P(c.uraian, { size: SZ, al: 'J' })), sp(240),
+      row('Sarana', [P('Untuk melaksanakan tugas ini,', { size: SZ }), P(['Pejabat di atas dapat mengadakan Perjalanan Dinas dengan Alat Pengangkutan:   ', { t: c.kendaraan, b: true }], { size: SZ })]), sp(240),
+      row('Hasil', P(set.hasilSPT, { size: SZ })), sp(80),
+      row('Perhatian', P(set.perhatianSPT, { size: SZ }), { bd: bt, m: pm }),
+    ], g, { indent: IND }));
+    // tanda tangan
+    const rw = 4300, lw = W - rw;
+    const tabs = [{ type: TabStopType.LEFT, position: 1350 }, { type: TabStopType.LEFT, position: 1600 }];
+    const ttd = [
+      P('Dikeluarkan di\t:\t' + set.tempatTerbit, { size: SZ, tabs }),
+      P('Pada Tanggal\t:\t' + c.tglDisahkan, { size: SZ, tabs, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '000000', space: 6 } } }),
+      P('', { size: SZ }),
+      ...(pej.status ? [P(pej.status, { size: SZ, al: 'C' })] : []),
+      P(pej.jabatan, { size: SZ, al: 'C' }),
+      ...blank(3, SZ),
+      P(set.ttePlaceholder ? set.tteTeks : '', { size: SZ, al: 'C' }),
+      ...blank(3, SZ),
+      P(pej.nama, { size: SZ, al: 'C' }),
+    ];
+    const tbs = String(set.tembusan || '').split('\n').filter((x) => x.trim());
+    const tembusan = tbs.map((t, i) => P((i === 0 ? 'Tembusan\t:\t' : '\t\t') + t, { size: SZ, tabs: [{ type: TabStopType.LEFT, position: 1050 }, { type: TabStopType.LEFT, position: 1300 }] }));
+    out.push(P('', { size: SZ, after: 200 }), T([R([C(tembusan.length ? tembusan : [P('')], { w: lw, va: 'b' }), C(ttd, { w: rw })])], [lw, rw]));
+    return { properties: { page: PAGE_SPT }, children: out };
+  }
+
+  function hadirSection(c, jenis){
+    const daftar = jenis === 'kom' ? c.kom : c.sek;
+    const SZ = 19, k = c.baris, n = Math.max(1, daftar.length);
+    const w = [520, 2600, 1100, 1450, 1500, 1350]; w.push(W - w.reduce((a, x) => a + x, 0));
+    const bd = ALL(6), m = { top: 40, bottom: 40, left: 80, right: 80 };
+    const cell = (ch, wi, o = {}) => C(ch, { w: wi, borders: bd, m, va: o.va || 'c', vm: o.vm, span: o.span });
+    const head = [
+      R([cell(P('No', { size: SZ, bold: true, al: 'C' }), w[0], { vm: 'r' }), cell(P('Pelaksana SPD', { size: SZ, bold: true, al: 'C' }), w[1], { vm: 'r' }),
+        cell(P('HARI', { size: SZ, bold: true, al: 'C' }), w[2], { vm: 'r' }), cell(P('TANGGAL', { size: SZ, bold: true, al: 'C' }), w[3], { vm: 'r' }),
+        cell(P('Pejabat/Petugas Yang Mengesahkan', { size: 20, bold: true, al: 'C' }), w[4] + w[5] + w[6], { span: 3 })], { h: 400 }),
+      R([cell(P(''), w[0], { vm: 'c' }), cell(P(''), w[1], { vm: 'c' }), cell(P(''), w[2], { vm: 'c' }), cell(P(''), w[3], { vm: 'c' }),
+        cell(P('Nama', { size: SZ, bold: true, al: 'C' }), w[4]), cell(P('Jabatan', { size: SZ, bold: true, al: 'C' }), w[5]), cell(P('Tanda Tangan', { size: SZ, bold: true, al: 'C' }), w[6])], { h: 400 }),
+    ];
+    const avail = 16838 - PAGE.margin.top - PAGE.margin.bottom - 3500;
+    const h = Math.max(560, Math.min(1500, Math.floor(avail / (n * k))));
+    const body = [];
+    const list = daftar.length ? daftar : [{ nama: '' }];
+    list.forEach((o, i) => { for (let j = 0; j < k; j++) {
+      const firstAll = i === 0 && j === 0;
+      body.push(R([
+        cell(j === 0 ? P(String(i + 1), { size: SZ, al: 'C' }) : P(''), w[0], { vm: k > 1 ? (j === 0 ? 'r' : 'c') : undefined }),
+        cell(j === 0 ? P(o.nama, { size: SZ }) : P(''), w[1], { vm: k > 1 ? (j === 0 ? 'r' : 'c') : undefined }),
+        cell(firstAll ? P(c.hari, { size: SZ, bold: true, al: 'C' }) : P(''), w[2], { vm: n * k > 1 ? (firstAll ? 'r' : 'c') : undefined }),
+        cell(firstAll ? P(c.tanggal, { size: SZ, bold: true, al: 'C' }) : P(''), w[3], { vm: n * k > 1 ? (firstAll ? 'r' : 'c') : undefined }),
+        cell(P(''), w[4]), cell(P(''), w[5]), cell(P(''), w[6]),
+      ], { h }));
+    } });
+    return { properties: { page: PAGE }, children: [
+      P('FORM BUKTI KEHADIRAN PELAKSANAAN PERJALANAN DINAS JABATAN DALAM KOTA SD 8 JAM KEGIATAN', { size: 20, bold: true, al: 'C', after: 80 }),
+      P(c.uraian, { size: 19, bold: true, al: 'C', after: 240, indent: { left: 300, right: 300 } }),
+      P(['Berdasarkan Surat Tugas Nomor\t: ', { t: c.nomor, b: true }, '\tTANGGAL\t', { t: c.tglDisahkan, b: true }], { size: SZ, after: 120, tabs: [{ type: TabStopType.LEFT, position: 3100 }, { type: TabStopType.LEFT, position: 6500 }, { type: TabStopType.LEFT, position: 7500 }] }),
+      T([...head, ...body], w),
+    ] };
+  }
+
   /* ================= RINCIAN & KWITANSI ================= */
   const SATUAN = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
   function terbilang(n){
@@ -31577,7 +31793,10 @@ MAX: 9026 };
     rincian: (ctx, logo, rk, list) => makeDoc(list.map((b) => rincianSection(ctx, logo, rk, b))),
     kwitansi: (ctx, rk, list) => makeDoc(list.map((b) => kwitansiSection(ctx, rk, b))),
     rincianKwitansi: (ctx, logo, rk, list) => makeDoc(list.flatMap((b) => [rincianSection(ctx, logo, rk, b), kwitansiSection(ctx, rk, b)])),
-    terbilang, itemCalc, berkasTotal, rp, untukBayar,
+    terbilang, itemCalc, berkasTotal, rp, untukBayar, buildDK,
+    sptDK: (c, logo, jenis) => makeDoc([sptDKSection(c, logo, jenis)]),
+    hadirDK: (c, jenis) => makeDoc([hadirSection(c, jenis)]),
+    paketDK: (c, logo, jenis) => makeDoc([sptDKSection(c, logo, jenis), hadirSection(c, jenis)]),
     toBlob: (doc) => Packer.toBlob(doc),
     toBuffer: (doc) => Packer.toBuffer(doc),
   };
@@ -31603,13 +31822,14 @@ $('#hdrLogo').src = 'data:image/png;base64,' + LOGO_B64;
 let S;
 const ARR = ['komisioner', 'sekretariat', 'pengikut'];
 function normForm(f){ ARR.forEach((k) => f[k] = (f[k] || []).filter(Boolean)); return f; }
+function dkEmpty(){ return { nomor: '', tglDisahkan: '', dasar: D.CONTOH_DK.dasar.split('\n').slice(0, 4).join('\n'), komisioner: [{ nama: '', tujuan: '' }], sekretariat: [{ nama: '', tujuan: '' }], tanggal: '', tanggal2: '', uraian: '', kendaraan: 'Kendaraan Pribadi', ttdSPT1: D.CONTOH_DK.ttdSPT1, ttdSPT2: D.CONTOH_DK.ttdSPT2, statusSPT1: '', statusSPT2: '', barisPengesah: 3 }; }
 function emptyForm(){ const f = clone(D.CONTOH);
   Object.assign(f, {nomor:'',dasar1:'',dasar2:'',komisioner:[],sekretariat:[],driver:'',pengikut:[],uraian:'',materi:'',hasil:'',tujuan:'',lama:'',tglBerangkat:'',tglPulang:'',tglDisahkan:'',statusSPT1:'',statusSPT2:'',statusSPD:''});
   return f; }
 function load(){
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  S = { form: emptyForm(), rk: { tglBayar: '', berkas: [] }, formVer: 2, pegawai: clone(D.PEGAWAI), pegVer: D.PEGAWAI_VER, settings: clone(D.SETTINGS) };
+  S = { form: emptyForm(), dk: dkEmpty(), rk: { tglBayar: '', berkas: [] }, formVer: 2, pegawai: clone(D.PEGAWAI), pegVer: D.PEGAWAI_VER, settings: clone(D.SETTINGS) };
   if (saved) {
     if (saved.form) {
       // isian contoh dari versi sebelumnya (belum pernah diubah) → mulai dari form kosong
@@ -31617,6 +31837,7 @@ function load(){
       S.form = masihContoh ? emptyForm() : Object.assign(emptyForm(), saved.form);
     }
     if (saved.rk && Array.isArray(saved.rk.berkas)) S.rk = saved.rk;
+    if (saved.dk) S.dk = Object.assign(dkEmpty(), saved.dk);
     if (Array.isArray(saved.pegawai) && saved.pegawai.length) {
       if (saved.pegVer === D.PEGAWAI_VER) S.pegawai = saved.pegawai;
       else { // data pegawai bawaan diperbarui: pakai data baru, pertahankan NIP yang sudah Anda isi
@@ -31655,7 +31876,7 @@ function go(v){
   $$('.sidenav .sn[data-v], .subtabs [data-v]').forEach((x) => x.classList.toggle('on', x.dataset.grp ? (v === 'set' || v === 'peg') : x.dataset.v === v));
   $('#snSub').classList.toggle('open', v === 'set' || v === 'peg');
   $$('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
-  if (v === 'form') renderForm(); if (v === 'peg') renderPeg(); if (v === 'set') renderSet(); if (v === 'rk') renderRK(); if (v === 'kw') renderKW();
+  if (v === 'form') renderForm(); if (v === 'peg') renderPeg(); if (v === 'set') renderSet(); if (v === 'rk') renderRK(); if (v === 'kw') renderKW(); if (v === 'dk') renderDK();
   window.scrollTo(0, 0); setTimeout(updFab, 50);
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('.sidenav [data-v], .subtabs [data-v]'); if (b) go(b.dataset.v); });
@@ -31782,7 +32003,7 @@ function stepStatus(){
 $('#steps').addEventListener('click', (e) => { const a = e.target.closest('a[href^="#c-"]'); if (!a) return; e.preventDefault();
   const el = $(a.getAttribute('href')); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); });
 function curView(){ const v = $('.view.on'); return v ? v.id.slice(2) : 'form'; }
-const FAB_TARGET = { form: '#c-cetak', rk: '#c-cetak-rk', kw: '#c-cetak-kw' };
+const FAB_TARGET = { form: '#c-cetak', rk: '#c-cetak-rk', kw: '#c-cetak-kw', dk: '#c-cetak-dk' };
 function updFab(){ const t = FAB_TARGET[curView()], fab = $('#fab'); if (!t) { fab.classList.add('hide'); return; }
   const r = $(t).getBoundingClientRect(); fab.classList.toggle('hide', r.top < window.innerHeight * 0.85 && r.bottom > 0); }
 $('#fab').onclick = () => { const t = FAB_TARGET[curView()]; if (t) window.scrollTo({ top: $(t).getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); };
@@ -31897,6 +32118,74 @@ $('#fotos').addEventListener('click', (e) => {
   if (d) { const [f] = FOTO.splice(+d.dataset.fdel, 1); IDB.del(f.id); URL.revokeObjectURL(thumbs.get(f.id)); thumbs.delete(f.id); persistOrder(); renderFoto(); }
 });
 
+
+
+/* =================== SPPD DALAM KOTA =================== */
+const KEC = ['Arjosari', 'Bandar', 'Donorojo', 'Kebonagung', 'Nawangan', 'Ngadirojo', 'Pacitan', 'Pringkuku', 'Punung', 'Sudimoro', 'Tegalombo', 'Tulakan'];
+$('#dlKec').innerHTML = KEC.map((k) => `<option value="Kecamatan ${k}">`).join('') + '<option value="Kecamatan se-Kabupaten Pacitan">';
+const DKROWS = { komisioner: ['#dkRowsKom', 'K', '#dkCKom'], sekretariat: ['#dkRowsSek', 'S', '#dkCSek'] };
+function dkCtx(){ return G.buildDK(S.dk, S.pegawai, S.settings); }
+function dkOpts(kat, val, key, idx){
+  const used = new Set(); ['komisioner', 'sekretariat'].forEach((k) => S.dk[k].forEach((r, i) => { if (r.nama && !(k === key && i === idx)) used.add(r.nama); }));
+  const list = byKat(kat);
+  return `<option value="">— Pilih nama —</option>` + (val && !list.some((p) => p.nama === val) ? `<option selected>${esc(val)}</option>` : '') +
+    list.map((p) => `<option value="${esc(p.nama)}"${p.nama === val ? ' selected' : ''}${used.has(p.nama) && p.nama !== val ? ' disabled' : ''}>${esc(p.nama)}${used.has(p.nama) && p.nama !== val ? ' — sudah dipilih' : ''}</option>`).join('');
+}
+function renderDKRows(){
+  Object.entries(DKROWS).forEach(([key, [sel, kat, cnt]]) => {
+    if (!S.dk[key].length) S.dk[key] = [{ nama: '', tujuan: '' }];
+    $(sel).innerHTML = S.dk[key].map((r, i) => `<div class="prow dkrow"><span class="no">${i + 1}</span>
+      <select data-dkrow="${key}" data-i="${i}" data-k="nama" class="${r.nama ? '' : 'empty'}">${dkOpts(kat, r.nama, key, i)}</select>
+      <input data-dkrow="${key}" data-i="${i}" data-k="tujuan" value="${esc(r.tujuan)}" list="dlKec" placeholder="Tujuan (mis. Kecamatan Donorojo)">
+      <button type="button" class="rm" data-dkrm="${key}" data-i="${i}" title="Hapus baris">×</button></div>`).join('');
+    $(cnt).textContent = S.dk[key].filter((r) => r.nama).length;
+  });
+}
+function dkRefresh(){
+  const c = dkCtx();
+  $('#dkNomorFull').textContent = c.nomor || '-';
+  ['tglDisahkan', 'tanggal', 'tanggal2'].forEach((k) => $('#dkH-' + k).textContent = G.fHariTgl(S.dk[k]));
+  const w = [];
+  if (!S.dk.nomor) w.push('Nomor SPT belum diisi');
+  if (!S.dk.tglDisahkan) w.push('Tanggal disahkan belum diisi');
+  if (!S.dk.tanggal) w.push('Tanggal pelaksanaan belum diisi');
+  if (!S.dk.uraian) w.push('Tugas belum diisi');
+  if (!c.kom.length && !c.sek.length) w.push('Belum ada pelaksana');
+  if (c.kom.concat(c.sek).some((o) => !o.tujuan)) w.push('Ada pelaksana yang tujuannya kosong');
+  $('#dkWarn').innerHTML = w.length ? `<div class="alert w"><ul>${w.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+}
+function renderDK(){
+  $$('[data-dk]').forEach((el) => { if (el.tagName !== 'SELECT') el.value = S.dk[el.dataset.dk] ?? ''; });
+  $('#dkTtd1').innerHTML = optList('K', S.dk.ttdSPT1, null, '— Pilih penandatangan —');
+  $('#dkTtd2').innerHTML = optList('S', S.dk.ttdSPT2, null, '— Pilih penandatangan —');
+  renderDKRows(); dkRefresh();
+}
+$('#v-dk').addEventListener('input', (e) => { const el = e.target;
+  if (el.dataset.dk) { S.dk[el.dataset.dk] = el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value; save(); dkRefresh(); }
+  else if (el.dataset.dkrow) { S.dk[el.dataset.dkrow][+el.dataset.i][el.dataset.k] = el.value; save(); if (el.tagName === 'SELECT') renderDKRows(); dkRefresh(); } });
+$('#v-dk').addEventListener('click', async (e) => {
+  const a = e.target.closest('[data-dkadd]'), r = e.target.closest('[data-dkrm]'), d = e.target.closest('[data-dkdoc]');
+  if (a) { const k = a.dataset.dkadd, last = S.dk[k][S.dk[k].length - 1]; S.dk[k].push({ nama: '', tujuan: last ? '' : '' }); save(); renderDKRows(); const ss = $$(`select[data-dkrow="${k}"]`); ss[ss.length - 1].focus(); }
+  if (r) { S.dk[r.dataset.dkrm].splice(+r.dataset.i, 1); save(); renderDKRows(); dkRefresh(); }
+  if (d) { d.disabled = true; try { await genDK(d.dataset.dkdoc, d.dataset.j); } finally { d.disabled = false; } }
+});
+$('#dkDasarDef').onclick = () => { S.dk.dasar = dkEmpty().dasar; $('#dkDasar').value = S.dk.dasar; save(); };
+$('#dkContoh').onclick = async () => { if (await ask('Ganti isian SPPD Dalam Kota dengan contoh (Coktas, 31 Maret 2026)?')) { S.dk = clone(D.CONTOH_DK); save(); renderDK(); } };
+$('#dkReset').onclick = async () => { if (await ask('Kosongkan isian SPPD Dalam Kota? (Dasar bawaan dan penandatangan tetap terisi)')) { S.dk = dkEmpty(); save(); renderDK(); } };
+async function genDK(kind, j){
+  const c = dkCtx(), list = j === 'kom' ? c.kom : c.sek, lbl = j === 'kom' ? 'Komisioner' : 'Sekretariat';
+  if (!list.length) return toast(`Belum ada pelaksana ${lbl}`, 1);
+  const miss = []; if (!S.dk.nomor) miss.push('Nomor SPT'); if (!S.dk.tanggal) miss.push('tanggal pelaksanaan'); if (!S.dk.tglDisahkan) miss.push('tanggal disahkan');
+  if (miss.length && !(await ask('Data berikut belum diisi: ' + miss.join(', ') + '. Tetap buat dokumen?'))) return;
+  const no = safe(String(S.dk.nomor || 'tanpa-nomor'));
+  try {
+    let doc, name;
+    if (kind === 'spt') { doc = G.sptDK(c, LOGO, j); name = `SPT_DalamKota_${no}_${lbl}.docx`; }
+    else if (kind === 'hadir') { doc = G.hadirDK(c, j); name = `Bukti_Kehadiran_DalamKota_${no}_${lbl}.docx`; }
+    else { doc = G.paketDK(c, LOGO, j); name = `SPT_dan_Bukti_Kehadiran_DalamKota_${no}_${lbl}.docx`; }
+    await deliver(await G.toBlob(doc), name);
+  } catch (e) { console.error(e); toast('Gagal membuat dokumen: ' + e.message, 1); }
+}
 
 /* =================== RINCIAN SPPD & KWITANSI =================== */
 const RKT = { harian: 'Uang harian', inap: 'Penginapan', bbm: 'BBM', nom: 'Nominal' };
